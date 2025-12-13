@@ -1,0 +1,38 @@
+package cl.huerto.huertohogar.auth;
+
+import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    // Endpoint: POST /api/auth/register
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Usuario register(@RequestBody Usuario nuevoUsuario) {
+        return authService.registrarUsuario(nuevoUsuario);
+    }
+
+    // Endpoint: POST /api/auth/login
+    @PostMapping("/login")
+    public Usuario login(@RequestBody LoginRequest loginRequest) {
+        return authService.loginUsuario(loginRequest.getEmail(), loginRequest.getPassword());
+    }
+    
+    public static class LoginRequest {
+        private String email;
+        private String password;
+        
+        public String getEmail() { return email; }
+        public String getPassword() { return password; }
+        public void setEmail(String email) { this.email = email; }
+        public void setPassword(String password) { this.password = password; }
+    }
+}
